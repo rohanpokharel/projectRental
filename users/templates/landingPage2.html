@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing page</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:sans-serif;
+        }
+        body{
+            background: #fdfeff;
+            color: #000000;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        .container{
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .header{
+            background: #484c5b;
+            color: #f8fafc;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding: 10px 0;
+        }
+        .logo img{
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+        .nav-links a{
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        .btn{
+            background:#38bdf8;
+            color:#020617;
+            padding:12px 18px;
+            border-radius:8px;
+            font-weight:600
+        }
+        .hero{
+            background:linear-gradient(135deg,#020617,#020617cc),url('https://images.unsplash.com/photo-1502673530728-f79b4cab31b1') center/cover no-repeat;
+        }
+        .hero-content{
+            padding:100px 20px;
+            text-align:center;
+            color:#f8fafc
+        }
+        .hero h1{
+            font-size:48px;
+            margin-bottom:16px
+        }
+        .hero p{
+            font-size:18px;
+            opacity:.9;
+            margin-bottom:32px
+        }
+        .search-box{
+            background:#ffffff;
+            border-radius:14px;
+            max-width:900px;
+            margin:0 auto;
+            padding:18px;
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr auto;
+            gap:12px
+        }
+        .search-box input,.search-box select{
+            padding:12px;
+            border:1px solid #cbd5f5;
+            border-radius:8px
+        }
+        .section{
+            padding:80px 20px;
+        }
+        .section h2{
+            text-align:center;
+            font-size:34px;
+            margin-bottom:40px;
+        }
+        .features,.listing{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:24px;
+        }
+        .listing img{
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .features img{
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .card{
+            background:#e7e3e3;
+            border-radius:18px;
+            padding:24px;
+            box-shadow:0 10px 25px rgba(14, 13, 13, 0.05)
+        }
+        .card h3{
+            margin-bottom:10px;
+        }
+        .price{
+            color:#0284c7;
+            font-weight:700;
+            margin-top:10px;
+        }
+        .how{
+            background:#f1f5f9
+        }
+        .steps{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:24px;
+            text-align:center
+        }
+        .step span{
+            font-size:32px;
+            font-weight:700;
+            color:#38bdf8
+        }
+        .cta{
+            background:#020617;
+            color:#f8fafc;
+            text-align:center;
+            padding:80px 20px
+        }
+        .listing .card {
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        .book-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+        .listing .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .listing .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+        }
+        .nav-links a {
+            padding: 8px 14px;
+            border-radius: 10px;
+            transition: background-color 0.3s;
+        }
+        #aboutSection .section {
+            font-family:sans-serif;
+            max-width: 900px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 50px 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        #aboutSection h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #aboutSection p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: black;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .objectives {
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .mission {
+            background: #f1f5f9;
+            color: black;
+            padding: 25px;
+            border-radius: 14px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f1f5f9;
+            color: #020617;
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #22c55e;
+            color: white;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        #homeSection, #aboutSection {
+            animation: fadeIn 0.4s ease;
+        }
+        .nav-links a.active {
+            background: #363c49;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media(max-width:900px)
+        {
+            .nav{
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links a{
+                margin: 0;
+            }
+            .search-box,.features,.listing,.steps{
+                grid-template-columns: 1fr;
+            }
+            .hero h1{
+                font-size: 35px;
+            }
+        }
+        @media(max-width: 480px){
+            .hero h1{
+                font-size: 25px;
+            }
+            .hero p{
+                font-size: 15px;
+            }
+            .section h2{
+                font-size: 25px;
+            }
+            .logo img{
+                height: 40px;
+            }
+            .btn {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="logo">
+                <img src="static/images/rentalLogo.png" alt="logo">
+            </div>
+            <div class="nav-links">
+                <a href="#" id="homeBtn" class="active">Home</a>
+                <a href="#" id="aboutBtn">About us</a>
+                <a class="btn" href="{% url 'login' %}">Login</a>
+                <a class="btn" href="{% url 'register' %}">Register</a>
+            </div>
+        </div>
+    </header>
+    <div id="homeSection">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Rooms & Flats for Rent</h1>
+            <p>Affordable & verified rooms near you</p>
+            <div class="search-box">
+                <input type="text" placeholder="City or Location">
+                <select>
+                    <option>Property Type</option>
+                    <option>Room</option>
+                    <option>Flat</option>
+                    <option>Apartment</option>
+                </select>
+                <select>
+                    <option>Budget</option>
+                    <option>Below 10k</option>
+                    <option>10k-20k</option>
+                    <option>Above 20k</option>
+                </select>
+                <a class="btn" href="#" id="searchBtn">Search</a>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Why Choose EG Rent</h2>
+        <div class="features container">
+            <div class="card">
+                <img src="verified property.jpg" alt="verified image">
+                <h3>Verified Properties</h3><p>Every listing things is reviewed for quality and safety.</p>
+            </div>
+            <div class="card">
+                <img src="flexibility.jpg" alt="image">
+                <h3>Flexible Living</h3><p>Monthly rentals suitable for students and families.</p>
+            </div>
+            <div class="card">
+                <img src="easycontact.jpg" alt="imag2">
+                <h3>Easy Contact</h3><p>Direct contact with owners without brokers.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section how">
+        <h2>How It Works</h2>
+        <div class="steps container">
+            <div class="card step">
+                <span>1</span><p>Search rooms by location and budget.</p>
+            </div>
+            <div class="card step">
+                <span>2</span><p>View details and contact owner.</p>
+            </div>
+            <div class="card step">
+                <span>3</span><p>Move in and enjoy your stay.</p>
+            </div>
+        </div>
+        
+    </section>
+    <section class="section">
+        <h2>Popular Listings</h2>
+        <div class="listing container">
+            <div class="card">
+                <span class="badge">NEW</span>
+                <img src="image1.jpg" alt="Single Room Kathmandu">
+                <h3>Single Room - Kathmandu</h3><p>Furnished, near ringroad</p><p class="price">Rs. 8,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+            <div class="card">
+                <span class="badge">NEW</span>
+                <img src="image2.jpg" alt="Single Room Kathmandu">
+                <h3>2BHK Flat - Lalitpur</h3><p>Parking & water facility</p><p class="price">Rs. 18,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+            <div class="card">
+                <img src="image3.jpg" alt="Single Room Kathmandu">
+                <h3>Apartment - Bhaktapur</h3><p>Family friendly area</p><p class="price">Rs. 25,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+            <div class="card">
+                <img src="lagankhel house.jpg" alt="Full furnished house">
+                <h3>Full Furnished House - Lalitpur</h3><p>Family friendly area</p><p class="price">Rs. 25,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+            <div class="card">
+                <img src="satdobato bhk.jpg" alt="Full flat">
+                <h3>A Flat - Bhaktapur</h3><p>Family friendly area</p><p class="price">Rs. 25,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+            <div class="card">
+                <img src="imadol room.jpg" alt="Single Room Imadol">
+                <h3>Single Room - Imadol</h3><p>Family friendly area</p><p class="price">Rs. 25,000 / month</p>
+                <a class="btn book-btn" href="booking.html">Book Now</a>
+            </div>
+        </div>
+    </section>
+    <section class="cta">
+        <h2>Find Your Next Home Today</h2>
+        <p>Join EG Rent and explore trusted rental options</p><br>        <a class="btn" href="register.html">Get Started</a>
+    </section>
+    </div>
+    <div id="aboutSection" style="display:none;">
+
+    <section class="section">
+        <h1>About EG Rent</h1>
+
+        <p>
+            EGrent is an Online Rental platform that facilitates the rental of room, flat and houses 
+            through the internet, allowing users to browse available items, make bookings and process 
+            payments digitally. Our platforms connects people looking to rent out their rooms with 
+            others people searching for accommodation. 
+        </p>
+
+        <p>
+            Our goal is to connect property owners and renters directly without brokers.
+        </p>
+
+        <div class="objectives">
+            <h2>Our Objectives</h2>
+            <p>
+                To provide a reliable, user-friendly rental platform with cost effectiveness,
+                improved communication, efficiency and transparency.
+            </p>
+        </div>
+
+        <div class="mission">
+            <h2>Why EG Rent?</h2>
+            <p>
+                - Verified Listings<br>
+                - No Broker Fees<br>
+                - Easy Booking
+            </p>
+        </div>
+
+        <div class="contact-box">
+            <h2>Contact Us</h2>
+            <p><strong>Address:</strong>Kathmandu, Nepal</p>
+            <p><strong>Phone:</strong>(+977) 01-000000, 9800000000</p>
+            <p><strong>Email:</strong>info@egrent21.com</p>
+        </div>
+
+    </section>
+</div>
+    <script>
+    const bookButtons = document.querySelectorAll(".book-btn");
+
+    bookButtons.forEach(button => {
+        button.addEventListener("click", function (e) {
+            const isLoggedIn = false;
+
+            if (!isLoggedIn) {
+                e.preventDefault();
+                alert("Please login to book this property.");
+                window.location.href = "login.html";
+            }
+        });
+    });
+</script>
+<script>
+    document.getElementById("searchBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        alert("Search feature will be implemented using database filtering.");
+    });
+</script>
+<script>
+    const aboutBtn = document.getElementById("aboutBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const homeSection = document.getElementById("homeSection");
+    const aboutSection = document.getElementById("aboutSection");
+
+    aboutBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        homeSection.style.display = "none";
+        aboutSection.style.display = "block";
+
+        homeBtn.classList.remove("active");
+        aboutBtn.classList.add("active");
+    });
+
+    homeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        aboutSection.style.display = "none";
+        homeSection.style.display = "block";
+
+        aboutBtn.classList.remove("active");
+        homeBtn.classList.add("active");
+    });
+</script>
+</body>
+</html>

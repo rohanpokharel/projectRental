@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    background:#f1f5f9;
+    color:#0f172a;
+}
+a{
+    text-decoration:none;
+    color:inherit;
+}
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+.sidebar{
+    width:240px;
+    background:#020617;
+    color:#e5e7eb;
+    padding:24px;
+}
+.logo img{
+    height:40px;
+    margin-bottom:30px;
+}
+.menu a{
+    display:block;
+    padding:12px 14px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+.menu a.active,
+.menu a:hover{
+    background:#0f172a;
+}
+.main{
+    flex:1;
+    padding:32px;
+}
+.section{
+    display:none;
+}
+.section.active{
+    display:block;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+.card{
+    background:#ffffff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+.price{
+    color:#0284c7;
+    font-weight:700;
+}
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    cursor:pointer;
+    font-weight:600;
+}
+.listings{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+#savedContainer .listing-card,
+#bookedContainer .listing-card {
+    margin-bottom: 16px;
+}
+.empty{
+    color:#64748b;
+    margin-top:20px;
+}
+.listing-card{
+    padding:16px;
+    border-radius:14px;
+}
+
+.listing-card h4{
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.listing-card p{
+    font-size:14px;
+    color:#475569;
+}
+
+.listing-card .price{
+    font-size:15px;
+    margin-top:6px;
+}
+
+@media(max-width:900px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%}
+    .cards,.listings{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">
+      <a href="{% url 'landingPage' %}"><img src="/static/images/rentalLogo.png" alt="logo"></a>
+    </div>
+    <nav class="menu">
+        <a href="#" class="active" id="dashBtn">Dashboard</a>
+        <a href="{% url 'landingPage' %}#popularlistings" id="browseBtn">Browse Rooms</a>
+        <a href="#" id="savedBtn">Saved Listings</a>
+        <a href="#" id="bookedBtn">My Bookings</a>
+        <a href="#" id="profileBtn">My Profile</a>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="logoutBtn" type="submit">Logout</button>
+        </form>
+    </nav>
+</aside>
+
+<main class="main">
+
+<div class="section active" id="dashboard">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h2>User Dashboard</h2>
+        <p style="font-weight:600;">Hello, {{ user.first_name.capitalize }} </p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Available Rooms</h3>
+            <p>120+</p>
+        </div>
+
+        <div class="card">
+            <h3>Saved Listings</h3>
+            <p id="savedCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Contacts Made</h3>
+            <p id="contactCount">0</p>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="saved">
+    <h2>Saved Listings</h2>
+    <div id="savedContainer"></div>
+    <p class="empty" id="savedEmpty">No saved listings yet.</p>
+</div>
+<div class="section" id="booked">
+    <h2>My Bookings</h2>
+    <div id="bookedContainer"></div>
+    <p class="empty" id="bookEmpty">No bookings yet.</p>
+</div>
+
+<div class="section" id="profile">
+    <h2>My Profile</h2><br>
+    <div class="card">
+        <p><strong>Name:</strong> User Name</p>
+        <p><strong>Email:</strong> user@email.com</p>
+        <p><strong>Phone:</strong> 98XXXXXXXX</p>
+    </div>
+</div>
+
+</main>
+</div>
+
+<script>
+const sections = document.querySelectorAll(".section");
+const menuLinks = document.querySelectorAll(".menu a");
+
+function showSection(id){
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    menuLinks.forEach(link => link.classList.remove("active"));
+    document.getElementById(id+"Btn")?.classList.add("active");
+}
+
+document.getElementById("dashBtn").onclick = () => showSection("dashboard");
+document.getElementById("savedBtn").onclick = () => {
+    showSection("saved");
+    loadSaved();
+};
+document.getElementById("profileBtn").onclick = () => showSection("profile");
+
+document.getElementById("logoutBtn").onclick = () => {
+    localStorage.removeItem("loggedInUser");
+    alert("Logged out successfully");
+    window.location.href = "login.html";
+};
+
+function loadSaved(){
+    const savedListings = JSON.parse(localStorage.getItem("savedListings")) || [];
+    const container = document.getElementById("savedContainer");
+    const empty = document.getElementById("savedEmpty");
+    container.innerHTML = "";
+
+    if(savedListings.length === 0){
+        empty.style.display = "block";
+        return;
+    }
+    empty.style.display = "none";
+
+    savedListings.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "card listing-card";
+        div.innerHTML = `
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+            <p class="price">${item.price}</p>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function updateCount(){
+     const savedListings = JSON.parse(localStorage.getItem("savedListings")) || [];
+    document.getElementById("savedCount").innerText = savedListings.length;
+}
+updateCount();
+</script>
+<!--code for contactcount increment-->
+<script>
+let contactCount = JSON.parse(localStorage.getItem("contactCount")) || 0;
+const contactDisplay = document.getElementById("contactCount");
+
+contactDisplay.innerText = contactCount;
+
+function increaseContact(){
+    contactCount++;
+    localStorage.setItem("contactCount", JSON.stringify(contactCount));
+    contactDisplay.innerText = contactCount;
+}
+</script>
+
+<script>
+    // TEMPORARY: simulate login
+localStorage.setItem("loggedInUser", "Rebu Ss");
+
+const loggedUser = localStorage.getItem("loggedInUser");
+
+if (!loggedUser) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("username").innerText = loggedUser;
+</script>
+<!--code to add item in my booking-->
+<script>
+function loadBookings() {
+    const bookedContainer = document.getElementById("bookedContainer");
+    const emptyMsg = document.getElementById("bookEmpty");
+    const bookedListings = JSON.parse(localStorage.getItem("bookedListings")) || [];
+
+    bookedContainer.innerHTML = "";
+
+    if(bookedListings.length === 0){
+        emptyMsg.style.display = "block";
+        return;
+    }
+    emptyMsg.style.display = "none";
+
+    bookedListings.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "card listing-card";
+        div.innerHTML = `
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+            <p class="price">${item.price}</p>
+        `;
+        bookedContainer.appendChild(div);
+    });
+}
+
+// Call loadBookings when "My Bookings" is clicked
+document.getElementById("bookedBtn").addEventListener("click", () => {
+    showSection("booked"); // existing function to show section
+    loadBookings();
+});
+</script>
+</body>
+</html>
